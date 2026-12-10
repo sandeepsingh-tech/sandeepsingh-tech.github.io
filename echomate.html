@@ -423,6 +423,7 @@
       background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .vc-window-controls {
@@ -473,6 +474,51 @@
       width: 100%;
       height: clamp(500px, calc(100vh - 135px), 650px);
       background: #080B11;
+    }
+
+    /* Mobile Full-Screen Immersive Mode when a Voice Drill / Session starts */
+    .vc-exit-fs-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      color: #FECACA;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    body.demo-fullscreen-active {
+      overflow: hidden !important;
+    }
+
+    body.demo-fullscreen-active .voice-chat-shell {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: 100vw !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      z-index: 9999 !important;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.demo-fullscreen-active .vc-inline-frame-wrap {
+      flex: 1 1 auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    body.demo-fullscreen-active .vc-exit-fs-btn {
+      display: inline-flex;
     }
 
     .vc-inline-frame {
@@ -1762,7 +1808,7 @@
       gap: 20px;
     }
 
-   .footer-connect-grid {
+    .footer-connect-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(220px, 320px));
       gap: 14px;
@@ -2318,6 +2364,9 @@
             <span class="vc-live-indicator"></span>
             <span>Interactive Voice Arena • Live Sandbox</span>
           </div>
+          <button id="vcExitFsBtn" type="button" class="vc-exit-fs-btn" title="Exit Fullscreen">
+            ✕ Exit Fullscreen
+          </button>
         </div>
 
         <!-- Direct Embedded Voice Demo -->
@@ -2330,7 +2379,7 @@
             id="demoFrame"
             class="vc-inline-frame"
             title="Project EchoMate Interactive Voice Demo"
-            allow="microphone"
+            allow="microphone; fullscreen"
           ></iframe>
         </div>
 
@@ -3027,7 +3076,7 @@
     <span class="arrow-icon">▲</span>
   </button>
 
- <!-- Clean Aligned Footer -->
+  <!-- Clean Aligned Footer -->
   <footer>
     <div class="container footer-content">
       <div class="footer-connect-grid">
@@ -3063,10 +3112,30 @@
       // 1. Load Live Voice Demo Directly Inline
       const demoFrame = document.getElementById('demoFrame');
       const demoLoading = document.getElementById('demoLoading');
+      const vcExitFsBtn = document.getElementById('vcExitFsBtn');
 
-      // Fallback handler if close-demo message fires
+      function setDemoFullscreen(enable) {
+        if (enable && window.innerWidth <= 768) {
+          document.body.classList.add('demo-fullscreen-active');
+        } else {
+          document.body.classList.remove('demo-fullscreen-active');
+        }
+      }
+
+      if (vcExitFsBtn) {
+        vcExitFsBtn.addEventListener('click', () => {
+          setDemoFullscreen(false);
+        });
+      }
+
+      // Listen for fullscreen / close triggers from embedded Edge Function UI
       window.addEventListener('message', (e) => {
-        if (e.data === 'close-demo') {
+        if (e.data === 'expand-demo') {
+          setDemoFullscreen(true);
+        } else if (e.data === 'exit-expand-demo') {
+          setDemoFullscreen(false);
+        } else if (e.data === 'close-demo') {
+          setDemoFullscreen(false);
           document.querySelector('.metrics-row')?.scrollIntoView({ behavior: 'smooth' });
         }
       });
@@ -3141,6 +3210,24 @@
                 if (txt === '×' || txt === '✕' || txt === '✖' || txt.toLowerCase() === 'close') {
                   btn.style.display = 'none';
                 }
+              });
+
+              // Automatically expand to full-screen on mobile when user starts any drill, mode, or scenario
+              const watchIds = ['chatView', 'scenarioSessionView'];
+              const notifyParentSessionState = () => {
+                const isSessionOpen = watchIds.some((id) => {
+                  const el = document.getElementById(id);
+                  return el && el.classList.contains('active');
+                });
+                try {
+                  window.parent.postMessage(isSessionOpen ? 'expand-demo' : 'exit-expand-demo', '*');
+                } catch (_) {}
+              };
+
+              const observer = new MutationObserver(notifyParentSessionState);
+              watchIds.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) observer.observe(el, { attributes: true, attributeFilter: ['class'] });
               });
             });
           <\/script>`;
