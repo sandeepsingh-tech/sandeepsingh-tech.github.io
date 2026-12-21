@@ -81,6 +81,28 @@
     .prose-copy li { margin-top: 6px; }
     .anchor-link { color:#92400e; text-decoration: underline; text-decoration-color:#d6b98a; text-underline-offset:3px; }
     @media (max-width: 640px) { .architecture-arrow { transform: rotate(90deg); } }
+
+    /* Article tabs: separate full-width row keeps the top navigation collision-free on mobile. */
+    .article-tabs { display:flex; gap:8px; width:100%; overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#d6c6a8 transparent; padding:2px 0 7px; }
+    .article-tabs::-webkit-scrollbar { height:4px; }
+    .article-tabs::-webkit-scrollbar-thumb { background:#d6c6a8; border-radius:999px; }
+    .article-tab { flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; border:1px solid #ded8c9; background:#fff; color:#57534e; border-radius:999px; padding:10px 15px; font-size:12px; line-height:1.2; font-weight:700; transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease; }
+    .article-tab:hover { border-color:#c49a52; color:#78350f; background:#fffcf5; }
+    .article-tab[aria-selected="true"] { color:#fff; background:#292524; border-color:#292524; box-shadow:0 5px 14px rgba(41,37,36,.12); }
+    .article-tab:focus-visible { outline:3px solid rgba(217,119,6,.35); outline-offset:3px; }
+    [data-article-panel][hidden] { display:none !important; }
+    .dsa-category { border:1px solid #e9e4d9; background:#fff; border-radius:12px; padding:12px; min-width:0; }
+    .dsa-category-number { display:block; font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:.08em; color:#a16207; }
+    .dsa-category-title { display:block; margin-top:3px; font-size:12px; line-height:1.35; font-weight:700; color:#292524; }
+    .dsa-code { display:inline-flex; align-items:center; border:1px solid #e7dfcf; background:#fff; border-radius:7px; padding:3px 7px; font-size:11px; line-height:1.4; font-weight:700; color:#78350f; white-space:nowrap; }
+    .dsa-table th, .dsa-table td { padding:12px 14px; text-align:left; vertical-align:top; }
+    .dsa-table thead { background:#292524; color:#fff; }
+    .dsa-table tbody tr + tr { border-top:1px solid #e9e4d9; }
+    .dsa-table tbody th { background:#fbfaf6; font-weight:700; color:#44403c; }
+    @media (max-width:640px) {
+      .article-tab { padding:9px 13px; font-size:11px; }
+      .dsa-table th, .dsa-table td { padding:10px; }
+    }
   </style>
 </head>
 <body class="min-h-screen text-stone-800 selection:bg-amber-200 selection:text-stone-900 overflow-x-hidden">
@@ -89,15 +111,24 @@
 
   <main class="relative px-3 py-5 sm:px-6 sm:py-10 lg:px-8">
     <article class="paper mx-auto w-full max-w-5xl rounded-3xl p-5 sm:p-9 lg:p-12 space-y-10">
-      <nav class="flex items-center justify-between gap-3 border-b border-[#e8e2d5] pb-5">
+      <nav class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e2d5] pb-5">
         <a href="index.html" class="inline-flex items-center gap-2 rounded-full border border-[#ded8c9] bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:border-amber-700/50 hover:text-amber-900 transition">
           <i data-lucide="arrow-left" class="h-4 w-4"></i> Back to Profile
         </a>
         <a href="showcase.html" class="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 hover:text-amber-900 transition">
           <i data-lucide="folder-git-2" class="h-4 w-4"></i><span class="hidden sm:inline">Explore Code Repositories</span><span class="sm:hidden">Repositories</span>
         </a>
+      <div class="article-tabs" role="tablist" aria-label="Choose an article">
+        <a class="article-tab" id="tab-systems-architecture" role="tab" aria-selected="true" aria-controls="systems-architecture" href="#systems-architecture" data-article-tab="systems-architecture">
+          <i data-lucide="workflow" class="h-4 w-4"></i><span>Systems Architecture</span>
+        </a>
+        <a class="article-tab" id="tab-eu-dsa-moderation" role="tab" aria-selected="false" aria-controls="eu-dsa-moderation" href="#eu-dsa-moderation" data-article-tab="eu-dsa-moderation" tabindex="-1">
+          <i data-lucide="shield-check" class="h-4 w-4"></i><span>EU DSA Moderation</span>
+        </a>
+      </div>
       </nav>
 
+      <section id="systems-architecture" class="space-y-10" data-article-panel role="tabpanel" aria-labelledby="tab-systems-architecture">
       <header class="space-y-5">
         <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
           <i data-lucide="workflow" class="h-3.5 w-3.5"></i> Systems Architecture · Applied Engineering
@@ -370,6 +401,224 @@
         </section>
       </div>
 
+      </section>
+
+      <section id="eu-dsa-moderation" class="space-y-10" data-article-panel role="tabpanel" aria-labelledby="tab-eu-dsa-moderation" hidden>
+        <header class="space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+            <i data-lucide="shield-check" class="h-3.5 w-3.5"></i> Trust &amp; Safety Operations · Regulatory Workflow Design
+          </div>
+          <h1 class="heading-font max-w-4xl text-3xl font-bold leading-[1.2] tracking-tight text-stone-950 sm:text-4xl sm:leading-[1.18] lg:text-[3.2rem] lg:leading-[1.16]">
+            Re-Architecting a Decade-Old Image Moderation System for EU DSA Compliance
+          </h1>
+          <p class="max-w-3xl text-base leading-relaxed text-stone-600 sm:text-lg">
+            How a high-velocity, legacy moderation workflow was transformed into a granular, auditable decision system—without overwhelming agents or slowing live operations.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#eee9dc] pt-4 text-xs text-stone-500">
+            <span class="font-bold text-stone-800">Sandeep Singh</span><span>•</span><span>Senior Team Leader · Trust &amp; Safety Operations</span><span>•</span><span>LOVOO · ParshipMeet Group</span><span>•</span><span>December 2026</span>
+          </div>
+        </header>
+
+        <div class="overflow-hidden rounded-2xl border border-[#ded7c4] bg-stone-950 shadow-md">
+          <img src="assets/From%20Legacy%20to%20DSA-Ready%20Moderation.png" alt="From legacy image moderation to an EU DSA-ready architecture: legacy queues, an eight-category taxonomy and a modern moderation dashboard" class="h-auto w-full object-cover" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+
+        <div class="space-y-8 text-sm leading-7 text-stone-700 sm:text-base">
+          <section class="rounded-2xl border-l-4 border-amber-700 bg-[#f7f5ed] p-5 sm:p-7 space-y-3">
+            <p class="heading-font text-lg font-bold leading-snug text-stone-950 sm:text-xl">The real challenge was not adding more moderation buttons. It was making every decision explainable without breaking operational speed.</p>
+            <p>For nearly a decade, the moderation workflow had been optimized around fast image review and a small set of action buttons. The EU Digital Services Act changed the requirements: a generic rejection label was no longer enough. The system needed to capture the precise reason behind a decision and pass that reason downstream in a consistent, auditable form.</p>
+          </section>
+
+          <section class="section-rule space-y-5 pt-8">
+            <div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">01 / The legacy workflow · 2014–2023</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">A Decade of Moderation Built Around Speed, Not Granularity</h2>
+            </div>
+            <p>From 2014 through 2023, moderation of LOVOO Profile, Feed and Verification photos relied on a high-velocity bucket-sorting model. Agents worked through a light-mode backend queue displaying five images at a time, using keyboard shortcuts to classify and process each item.</p>
+
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div class="soft-card rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2"><h3 class="heading-font text-lg font-bold text-stone-950">Profile queue</h3><span class="tag">6 actions</span></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Delete</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Warn</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Stolen</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Evil</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Gender</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Not sure</span>
+                </div>
+              </div>
+              <div class="soft-card rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2"><h3 class="heading-font text-lg font-bold text-stone-950">Feed queue</h3><span class="tag">4 actions</span></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Warn</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Evil</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Spam</span>
+                  <span class="rounded-lg border border-[#e9e4d9] bg-white p-2 text-center text-xs font-semibold">Not sure</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-stone-950 p-5 text-stone-100 sm:p-6">
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">Legacy keyboard flow</p>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-center sm:grid-cols-5">
+                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">0 / ESC</div><div class="mt-1 text-xs text-stone-300">OK</div></div>
+                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">1–6</div><div class="mt-1 text-xs text-stone-300">Action</div></div>
+                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">Enter</div><div class="mt-1 text-xs text-stone-300">Process</div></div>
+              </div>
+            </div>
+            <p>The model was fast and easy to learn, but it compressed materially different violations into broad labels. Nudity, prohibited symbols, shisha and marijuana-related content could all land in the same catch-all <strong>Evil</strong> bucket. That made the decision quick, but it did not explain precisely why an image had been rejected.</p>
+          </section>
+
+          <section class="section-rule space-y-5 pt-8">
+            <div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">02 / The regulatory inflection point</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">The EU Digital Services Act Changed the Standard</h2>
+            </div>
+            <p>The EU Digital Services Act (Regulation (EU) 2022/2065) entered into force in November 2022. From <strong>17 February 2024</strong>, the relevant obligations—including Article 17, the Statement of Reasons—became applicable to in-scope online platforms.</p>
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6">
+              <div class="flex items-start gap-3">
+                <span class="rounded-xl bg-amber-100 p-2.5 text-amber-900"><i data-lucide="scale" class="h-5 w-5"></i></span>
+                <div>
+                  <p class="eyebrow text-[10px] font-bold uppercase text-amber-900">Article 17 · Statement of Reasons</p>
+                  <h3 class="heading-font mt-1 text-lg font-bold text-stone-950">Every restriction needs a clear, specific explanation.</h3>
+                  <p class="mt-2 text-sm">When content is removed or restricted, users generally need a statement explaining the decision and the specific policy or legal ground. Internal complaint and appeal mechanisms also need to be available where required.</p>
+                </div>
+              </div>
+            </div>
+            <p>That requirement exposed a gap between the old user-facing action labels and the level of detail required by the platform’s compliance workflow. LOVOO’s policy framework therefore expanded into <strong>eight primary violation domains and more than 40 specific rejection reasons</strong>.</p>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div class="dsa-category"><span class="dsa-category-number">01</span><span class="dsa-category-title">Quality</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">02</span><span class="dsa-category-title">Copyright / Data</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">03</span><span class="dsa-category-title">Minors</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">04</span><span class="dsa-category-title">Sexual Content</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">05</span><span class="dsa-category-title">Drugs</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">06</span><span class="dsa-category-title">Violence</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">07</span><span class="dsa-category-title">Danger</span></div>
+              <div class="dsa-category"><span class="dsa-category-number">08</span><span class="dsa-category-title">Hate</span></div>
+            </div>
+            <p class="text-sm text-stone-500">The operational challenge was to capture this additional detail without turning the live moderation screen into a wall of 40+ buttons.</p>
+          </section>
+
+          <section class="section-rule space-y-5 pt-8">
+            <div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">03 / Co-designing the solution</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">A Two-Tier Workflow That Protects Agent Throughput</h2>
+            </div>
+            <p>The client’s technical team owned the software development and backend infrastructure. The operations leadership partnership focused on the human-in-the-loop workflow: how moderators would navigate the policy structure, how the dashboard should reveal decisions, and how the taxonomy should map to consistent reason codes.</p>
+
+            <div class="rounded-2xl bg-stone-950 p-5 text-white sm:p-6">
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">Progressive disclosure</p>
+              <h3 class="heading-font mt-2 text-xl font-bold">Show the top-level decision first. Reveal detail only when needed.</h3>
+              <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="image" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Review image</p><p class="mt-1 text-xs text-stone-300">Queue item with live SLA wait time</p></div>
+                <div class="text-center text-xl text-amber-300">→</div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="grid-3x3" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Choose parent category</p><p class="mt-1 text-xs text-stone-300">Approve or select one of 8 domains</p></div>
+                <div class="text-center text-xl text-amber-300">→</div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="list-checks" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Select specific reason</p><p class="mt-1 text-xs text-stone-300">Capture a precise reason code</p></div>
+              </div>
+            </div>
+            <p>The redesigned dark-mode queue presents each image with live SLA wait-time tracking, a single <strong>Approved</strong> trigger, and eight numbered parent-category buttons—from Quality (1) through Hate (8). Agents drill down into subcategories only when rejecting an image. This keeps the first decision surface clear while preserving granular downstream data.</p>
+
+            <div class="space-y-3">
+              <h3 class="heading-font text-lg font-bold text-stone-950">The 1.1–8.5 numerical shortcut matrix</h3>
+              <p>A long legal guideline document is not practical to navigate during a high-speed queue. The policy rules were translated into a decimal-coded shortcut system, with dedicated operational references for Profile and Feed moderation.</p>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div class="soft-card rounded-xl p-4 space-y-2">
+                  <h4 class="font-bold text-stone-900">1.x · Quality</h4>
+                  <p class="text-sm">Universal image defects were separated from Profile-only checks.</p>
+                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">1.1 Low Quality</span><span class="dsa-code">1.2 Used Filter</span><span class="dsa-code">1.3 Screenshot</span><span class="dsa-code">1.4 Manipulation</span><span class="dsa-code">1.6 Face Not Visible</span><span class="dsa-code">1.7 No Person Visible</span><span class="dsa-code">1.8 Multiple Persons</span><span class="dsa-code">1.9 Text Visible</span></div>
+                </div>
+                <div class="soft-card rounded-xl p-4 space-y-2">
+                  <h4 class="font-bold text-stone-900">2.x · Copyright / Data</h4>
+                  <p class="text-sm">Intellectual-property and privacy issues were distinguished from identity misuse.</p>
+                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">2.1 Copyright</span><span class="dsa-code">2.2 Advertisement</span><span class="dsa-code">2.3 Personal Information</span><span class="dsa-code">2.4 Unsolicited Photo</span><span class="dsa-code">2.5 Someone’s Photo</span><span class="dsa-code">2.6 Celebrity</span><span class="dsa-code">2.7 Fake Details</span></div>
+                </div>
+                <div class="soft-card rounded-xl p-4 space-y-2 md:col-span-2">
+                  <h4 class="font-bold text-stone-900">3.x–8.x · Safety and harm domains</h4>
+                  <p class="text-sm">The remaining domains provided structured reason groups for higher-severity and context-sensitive policy decisions.</p>
+                  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">3.x · Minors</div><div class="text-xs text-stone-500">3.1–3.4</div></div>
+                    <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">4.x · Sexual Content</div><div class="text-xs text-stone-500">4.1–4.6</div></div>
+                    <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">5.x · Drugs</div><div class="text-xs text-stone-500">5.1–5.5</div></div>
+                    <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">6.x · Violence</div><div class="text-xs text-stone-500">6.1–6.6</div></div>
+                    <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">7.x · Danger</div><div class="text-xs text-stone-500">7.1–7.2</div></div>
+                    <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">8.x · Hate</div><div class="text-xs text-stone-500">8.1–8.5</div></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-stone-500">The numeric ranges group the policy reasons into a predictable operational reference. Profile-specific checks are kept distinct from reasons that can apply across Profile and Feed queues.</p>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="heading-font text-lg font-bold text-stone-950">Edge-case calibration and modular policy agility</h3>
+              <p>A granular taxonomy only works when its boundaries are clear. Calibration with policy stakeholders focused on situations where a broad label could otherwise create inconsistent decisions.</p>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Rapid legal adaptation · Germany, April 2024</h4><p class="text-sm">After Germany legalized adult cannabis consumption in April 2024, the modular Drugs taxonomy allowed moderation to be loosened for casual alcohol, cigarettes and cannabis symbols without redesigning the dashboard. The <strong>5.5 Consume shown</strong> reason could be deactivated while restrictions on bongs and abusive consumption remained in place.</p></div>
+                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Precision boundary guardrails</h4><p class="text-sm">The Celebrity reason was reserved for known public figures, with suspicious high-quality fakes routed to Someone’s Photo. Safe fire activities—such as barbecuing, show cooking and professional fire-eating—were explicitly distinguished from self-harm indicators.</p></div>
+                <div class="soft-card rounded-xl p-4 space-y-2 md:col-span-2"><h4 class="font-bold text-stone-900">A structured transgender verification matrix</h4><p class="text-sm">A three-scenario decision tree was established for manual verification so that gender-presentation mismatches could be handled consistently and fairly when the profile and verification photos depicted the same person.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-rule space-y-5 pt-8">
+            <div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">04 / System evolution</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">2014–2023 Legacy vs. 2024+ DSA Architecture</h2>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-[#e8e2d5]">
+              <table class="dsa-table w-full min-w-[680px] border-collapse text-xs sm:text-sm">
+                <thead><tr><th class="w-[22%]">Dimension</th><th>Legacy workflow · 2014–2023</th><th>DSA architecture · 2024+</th></tr></thead>
+                <tbody>
+                  <tr><th>Moderation model</th><td>Flat, action-based bucket sorting</td><td>Two-tier, compliance-driven taxonomy</td></tr>
+                  <tr><th>Granularity</th><td>6 Profile actions / 4 Feed actions</td><td>8 parent categories and 40+ specific reasons</td></tr>
+                  <tr><th>User feedback</th><td>Generic removal or warning</td><td>Specific Article 17 statement of reasons for each relevant restriction</td></tr>
+                  <tr><th>Keyboard flow</th><td>Single-key actions and process shortcut</td><td>Hierarchical numerical mapping from 1.1 through 8.5</td></tr>
+                  <tr><th>Dashboard design</th><td>Light-mode batch grid with flat buttons</td><td>Dark-mode queue with SLA timers and eight parent triggers</td></tr>
+                  <tr><th>Policy agility</th><td>Rigid; policy changes could require broad retraining</td><td>Modular; individual subcategories can be adjusted without rebuilding the interface</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section-rule space-y-5 pt-8">
+            <div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">05 / Rollout and enablement</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">Training a 24×7 Moderation Operation to Work in a New Model</h2>
+            </div>
+            <p>Replacing a decade of muscle memory required more than publishing an updated guideline. The transition was supported with hands-on training playbooks that paired visual examples with exact shortcut codes, calibration sessions on high-ambiguity categories, and daily reviews of edge cases during rollout.</p>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div class="soft-card rounded-xl p-4"><i data-lucide="book-open-check" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Visual playbooks</h3><p class="mt-1 text-xs text-stone-600">Examples mapped to the relevant category and decimal reason code.</p></div>
+              <div class="soft-card rounded-xl p-4"><i data-lucide="users" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Calibration sessions</h3><p class="mt-1 text-xs text-stone-600">Shared interpretation of close boundaries such as nudity, lewdness and pornography.</p></div>
+              <div class="soft-card rounded-xl p-4"><i data-lucide="clipboard-check" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Daily edge-case audits</h3><p class="mt-1 text-xs text-stone-600">Review and correction during the operational transition.</p></div>
+            </div>
+            <p>Aligning workflow design with the technical implementation gave engineering standardized reason codes for downstream notifications while helping the moderation floor retain a fast, consistent review process.</p>
+          </section>
+
+          <section class="section-rule space-y-5 pt-8">
+            <div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">06 / Epilogue · December 2026</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">The Platform’s Chapter Closed. The Architecture Lessons Remain.</h2>
+            </div>
+            <p>On <strong>18 December 2026</strong>, ParshipMeet Group permanently shut down LOVOO alongside MeetMe, Skout and Tagged, closing the chapter on a platform that had operated since 2011. The product has been retired, but the operational architecture developed for its 2024 EU DSA transformation remains a useful blueprint for modernizing long-lived systems without disrupting live operations.</p>
+            <p>Whether the system is a decade-old moderation queue, an ERP workflow or an e-commerce backend, new legal requirements, scale and user expectations can expose the same weakness: internal tools are often optimized for yesterday’s constraints.</p>
+            <div class="space-y-3">
+              <h3 class="heading-font text-lg font-bold text-stone-950">Four principles that transfer beyond moderation</h3>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><h4 class="font-bold text-stone-950">01. Decouple policy from UI logic</h4><p class="mt-1 text-sm">Keep changing business and legal rules out of hardcoded flat buttons. Group detailed reasons under modular parent domains so individual rules can change without rebuilding the dashboard.</p></div>
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4"><h4 class="font-bold text-stone-950">02. Use progressive disclosure to protect throughput</h4><p class="mt-1 text-sm">Expose top-level actions first and reveal subcategories only when required. Compliance detail does not have to create unnecessary decision fatigue.</p></div>
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4"><h4 class="font-bold text-stone-950">03. Translate complex rules into execution shortcuts</h4><p class="mt-1 text-sm">Turn long policy documents into a clear, memorable operational reference. The decimal taxonomy made policy requirements usable in a live queue.</p></div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4"><h4 class="font-bold text-stone-950">04. Co-design between operations and engineering</h4><p class="mt-1 text-sm">Technical teams build and maintain the infrastructure; frontline operations understand where real workflows stall. Early collaboration helps the production system work under actual operating conditions.</p></div>
+            </div>
+          </section>
+
+          <section class="rounded-2xl bg-stone-950 p-6 text-center text-white sm:p-8">
+            <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">The takeaway</p>
+            <h2 class="heading-font mt-2 text-2xl font-bold sm:text-3xl">Modernize the system without losing the people who make it work.</h2>
+            <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-stone-300">The strongest operational architecture connects policy, interface design, agent judgment and backend data into one dependable workflow. Platforms come and go; the discipline of building adaptable, human-in-the-loop systems carries forward.</p>
+          </section>
+        </div>
+      </section>
+
       <footer class="border-t border-[#ded8c9] pt-7">
         <div class="flex flex-col items-center justify-between gap-5 sm:flex-row">
           <div class="flex items-center gap-3"><img src="https://github.com/sandeepsingh-tech.png" alt="Sandeep Singh" class="h-12 w-12 rounded-xl object-cover ring-1 ring-amber-700/20"><div><div class="font-bold text-stone-900">Sandeep Singh</div><div class="text-xs text-stone-500">Systems Architecture · E-commerce · AI Engineering</div></div></div>
@@ -382,6 +631,80 @@
       </footer>
     </article>
   </main>
-  <script>lucide.createIcons();</script>
+
+  <script>
+    const ARTICLE_CONFIG = {
+      "systems-architecture": {
+        title: "High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems. | Sandeep Singh",
+        description: "A practical breakdown of the connected systems behind Hivemart, EchoMate and IRON TRAIN.",
+        image: "https://github.com/sandeepsingh-tech.png"
+      },
+      "eu-dsa-moderation": {
+        title: "Re-Architecting a Decade-Old Image Moderation System for EU DSA Compliance | Sandeep Singh",
+        description: "A Trust & Safety case study on transforming LOVOO’s legacy image moderation workflow into a granular, DSA-ready operational architecture.",
+        image: "https://sandeepsingh-tech.github.io/assets/From%20Legacy%20to%20DSA-Ready%20Moderation.png"
+      }
+    };
+
+    const articleTabs = Array.from(document.querySelectorAll("[data-article-tab]"));
+    const articlePanels = Array.from(document.querySelectorAll("[data-article-panel]"));
+
+    function activateArticle(articleId, options = {}) {
+      const config = ARTICLE_CONFIG[articleId];
+      if (!config) articleId = "systems-architecture";
+      const activeConfig = ARTICLE_CONFIG[articleId];
+
+      articleTabs.forEach((tab) => {
+        const isActive = tab.dataset.articleTab === articleId;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+      });
+
+      articlePanels.forEach((panel) => {
+        panel.hidden = panel.id !== articleId;
+      });
+
+      document.title = activeConfig.title;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute("content", activeConfig.description);
+
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      const ogImage = document.querySelector('meta[property="og:image"]');
+      const ogImageSecure = document.querySelector('meta[property="og:image:secure_url"]');
+      const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+      const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+      const twitterImage = document.querySelector('meta[name="twitter:image"]');
+      if (ogTitle) ogTitle.setAttribute("content", activeConfig.title.replace(" | Sandeep Singh", ""));
+      if (ogDescription) ogDescription.setAttribute("content", activeConfig.description);
+      if (ogImage) ogImage.setAttribute("content", activeConfig.image);
+      if (ogImageSecure) ogImageSecure.setAttribute("content", activeConfig.image);
+      if (twitterTitle) twitterTitle.setAttribute("content", activeConfig.title.replace(" | Sandeep Singh", ""));
+      if (twitterDescription) twitterDescription.setAttribute("content", activeConfig.description);
+      if (twitterImage) twitterImage.setAttribute("content", activeConfig.image);
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    articleTabs.forEach((tab) => {
+      tab.addEventListener("click", (event) => {
+        event.preventDefault();
+        const articleId = tab.dataset.articleTab;
+        if (window.location.hash !== `#${articleId}`) {
+          window.history.pushState({ articleId }, "", `#${articleId}`);
+        }
+        activateArticle(articleId);
+      });
+    });
+
+    function syncArticleFromHash() {
+      const articleId = window.location.hash.slice(1);
+      activateArticle(ARTICLE_CONFIG[articleId] ? articleId : "systems-architecture");
+    }
+
+    window.addEventListener("popstate", syncArticleFromHash);
+    window.addEventListener("hashchange", syncArticleFromHash);
+    syncArticleFromHash();
+  </script>
 </body>
 </html>
