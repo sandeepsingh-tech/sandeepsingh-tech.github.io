@@ -5,34 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8f7f2">
 
-  <title>High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems. | Sandeep Singh</title>
-  <meta name="title" content="High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems. | Sandeep Singh">
-  <meta name="description" content="A detailed look at Hivemart e-commerce architecture, its FlutterFlow mobile app connected to Shopify APIs, EchoMate conversational AI and memory systems, and IRON TRAIN Unity game development.">
+  <title>Engineering Systems &amp; Architecture: Beyond the Code | Sandeep Singh</title>
+  <meta name="title" content="Engineering Systems &amp; Architecture: Beyond the Code | Sandeep Singh">
+  <meta name="description" content="Exploring real-world systems architecture, product engineering, AI integration, workflow transformation and the technical decisions behind building better digital products.">
   <meta name="author" content="Sandeep Singh">
-  <meta name="keywords" content="Systems Architecture, High Performance Apps, Software Engineering, Shopify, Shopify GraphQL, Shopify Liquid, FlutterFlow, Dart, Supabase, Edge Functions, Deno, TypeScript, PostgreSQL, AI Engineering, Conversational AI, Contextual Memory, E-commerce Infrastructure, Hivemart, EchoMate, Unity, C#, Game Development, IRON TRAIN, Sandeep Singh">
+  <meta name="keywords" content="Systems Architecture, Software Engineering, Product Engineering, AI Integration, Workflow Transformation, E-commerce Systems, Trust and Safety, Technical Architecture, Sandeep Singh">
   <link rel="canonical" href="https://sandeepsingh-tech.github.io/articles.html">
 
-  <!-- Social preview metadata. Replace the image with a 1200x630 article banner when one is published. -->
-  <meta property="og:type" content="article">
+  <!-- General portfolio metadata: shared by all articles on this page. -->
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://sandeepsingh-tech.github.io/articles.html">
-  <meta property="og:title" content="High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems.">
-  <meta property="og:description" content="Inside the architecture behind Hivemart and EchoMate—and why reliable products depend on connected systems, clear data contracts, and engineering beyond syntax.">
+  <meta property="og:title" content="Engineering Systems &amp; Architecture: Beyond the Code">
+  <meta property="og:description" content="Exploring real-world systems architecture, product engineering, AI integration, workflow transformation and the technical decisions behind building better digital products.">
   <meta property="og:image" content="https://github.com/sandeepsingh-tech.png">
   <meta property="og:image:secure_url" content="https://github.com/sandeepsingh-tech.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="460">
   <meta property="og:image:height" content="460">
-  <meta property="og:site_name" content="Sandeep Singh | Engineering Articles">
-  <meta property="article:author" content="Sandeep Singh">
-  <meta property="article:published_time" content="2026-10-17">
+  <meta property="og:site_name" content="Sandeep Singh | Engineering &amp; Architecture">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems.">
-  <meta name="twitter:description" content="A detailed look at the connected architecture behind Hivemart and EchoMate.">
+  <meta name="twitter:title" content="Engineering Systems &amp; Architecture: Beyond the Code">
+  <meta name="twitter:description" content="Real-world engineering insights covering systems architecture, AI, product development and operational transformation.">
   <meta name="twitter:image" content="https://github.com/sandeepsingh-tech.png">
 
-  <meta itemprop="name" content="High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems.">
-  <meta itemprop="description" content="A practical breakdown of the systems architecture behind Hivemart and EchoMate, from e-commerce data synchronization to conversational AI memory.">
+  <meta itemprop="name" content="Engineering Systems &amp; Architecture: Beyond the Code">
+  <meta itemprop="description" content="Exploring real-world systems architecture, product engineering, AI integration, workflow transformation and the technical decisions behind building better digital products.">
   <meta itemprop="image" content="https://github.com/sandeepsingh-tech.png">
 
   <link rel="icon" type="image/png" href="https://github.com/sandeepsingh-tech.png">
@@ -44,23 +42,17 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "High-Performance Apps Aren’t Built by Writing More Code. They’re Built by Connecting the Right Systems.",
-    "description": "A detailed breakdown of Hivemart e-commerce architecture and FlutterFlow mobile integration with Shopify, EchoMate conversational AI and contextual memory, and the Unity systems behind IRON TRAIN.",
+    "@type": "CollectionPage",
+    "name": "Engineering Systems & Architecture: Beyond the Code",
+    "description": "Exploring real-world systems architecture, product engineering, AI integration, workflow transformation and the technical decisions behind building better digital products.",
+    "url": "https://sandeepsingh-tech.github.io/articles.html",
     "image": "https://github.com/sandeepsingh-tech.png",
     "author": {
       "@type": "Person",
       "name": "Sandeep Singh",
       "url": "https://sandeepsingh-tech.github.io/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Sandeep Singh",
-      "url": "https://sandeepsingh-tech.github.io/"
-    },
-    "datePublished": "2026-10-17",
-    "mainEntityOfPage": "https://sandeepsingh-tech.github.io/articles.html",
-    "keywords": ["Systems Architecture", "Shopify", "FlutterFlow", "Supabase", "PostgreSQL", "AI Engineering", "E-commerce Infrastructure", "Conversational AI", "Unity", "C#", "Game Development", "IRON TRAIN"]
+    "about": ["Systems Architecture", "Product Engineering", "AI Integration", "Workflow Transformation", "Trust & Safety"]
   }
   </script>
 
@@ -706,20 +698,6 @@
       const description = document.querySelector('meta[name="description"]');
       if (description) description.setAttribute("content", activeConfig.description);
 
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      const ogDescription = document.querySelector('meta[property="og:description"]');
-      const ogImage = document.querySelector('meta[property="og:image"]');
-      const ogImageSecure = document.querySelector('meta[property="og:image:secure_url"]');
-      const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-      const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-      const twitterImage = document.querySelector('meta[name="twitter:image"]');
-      if (ogTitle) ogTitle.setAttribute("content", activeConfig.title.replace(" | Sandeep Singh", ""));
-      if (ogDescription) ogDescription.setAttribute("content", activeConfig.description);
-      if (ogImage) ogImage.setAttribute("content", activeConfig.image);
-      if (ogImageSecure) ogImageSecure.setAttribute("content", activeConfig.image);
-      if (twitterTitle) twitterTitle.setAttribute("content", activeConfig.title.replace(" | Sandeep Singh", ""));
-      if (twitterDescription) twitterDescription.setAttribute("content", activeConfig.description);
-      if (twitterImage) twitterImage.setAttribute("content", activeConfig.image);
 
       if (window.lucide) window.lucide.createIcons();
     }
