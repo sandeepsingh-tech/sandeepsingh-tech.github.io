@@ -406,13 +406,13 @@
       <section id="eu-dsa-moderation" class="space-y-10" data-article-panel role="tabpanel" aria-labelledby="tab-eu-dsa-moderation" hidden>
         <header class="space-y-5">
           <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
-            <i data-lucide="shield-check" class="h-3.5 w-3.5"></i> Trust &amp; Safety Operations · Regulatory Workflow Design
+            <i data-lucide="shield-check" class="h-3.5 w-3.5"></i> Trust &amp; Safety Operations · Workflow Design
           </div>
           <h1 class="heading-font max-w-4xl text-3xl font-bold leading-[1.2] tracking-tight text-stone-950 sm:text-4xl sm:leading-[1.18] lg:text-[3.2rem] lg:leading-[1.16]">
             Re-Architecting a Decade-Old Image Moderation System for EU DSA Compliance
           </h1>
           <p class="max-w-3xl text-base leading-relaxed text-stone-600 sm:text-lg">
-            How a high-velocity, legacy moderation workflow was transformed into a granular, auditable decision system—without overwhelming agents or slowing live operations.
+            How we changed LOVOO's old photo review process into a clearer, better organised system that could give users more specific explanations without slowing down moderators.
           </p>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#eee9dc] pt-4 text-xs text-stone-500">
             <span class="font-bold text-stone-800">Sandeep Singh</span><span>•</span><span>Senior Team Leader · Trust &amp; Safety Operations</span><span>•</span><span>LOVOO · ParshipMeet Group</span><span>•</span><span>December 2026</span>
@@ -420,22 +420,22 @@
         </header>
 
         <div class="overflow-hidden rounded-2xl border border-[#ded7c4] bg-stone-950 shadow-md">
-          <img src="assets/From%20Legacy%20to%20DSA-Ready%20Moderation.png" alt="From legacy image moderation to an EU DSA-ready architecture: legacy queues, an eight-category taxonomy and a modern moderation dashboard" class="h-auto w-full object-cover" loading="lazy" onerror="this.style.display='none'" />
+          <img src="assets/From%20Legacy%20to%20DSA-Ready%20Moderation.png" alt="From legacy image moderation to an EU DSA-ready system, showing the old review process, the eight-category structure and the redesigned moderation dashboard" class="h-auto w-full object-cover" loading="lazy" onerror="this.style.display='none'" />
         </div>
 
         <div class="space-y-8 text-sm leading-7 text-stone-700 sm:text-base">
           <section class="rounded-2xl border-l-4 border-amber-700 bg-[#f7f5ed] p-5 sm:p-7 space-y-3">
-            <p class="heading-font text-lg font-bold leading-snug text-stone-950 sm:text-xl">The real challenge was not adding more moderation buttons. It was making every decision explainable without breaking operational speed.</p>
-            <p>For nearly a decade, the moderation workflow had been optimized around fast image review and a small set of action buttons. The EU Digital Services Act changed the requirements: a generic rejection label was no longer enough. The system needed to capture the precise reason behind a decision and pass that reason downstream in a consistent, auditable form.</p>
+            <p class="heading-font text-lg font-bold leading-snug text-stone-950 sm:text-xl">The challenge was not just to add more rejection reasons. It was to make each decision clear to users and easy for moderators to make.</p>
+            <p>For almost ten years, LOVOO's photo moderation system focused on speed. The EU Digital Services Act brought a new requirement: when content was removed, users needed a clear explanation of the reason. We had to redesign the way decisions were recorded while keeping the daily moderation process practical and fast.</p>
           </section>
 
+          <!-- 01: Legacy workflow -->
           <section class="section-rule space-y-5 pt-8">
             <div>
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">01 / The legacy workflow · 2014–2023</p>
-              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">A Decade of Moderation Built Around Speed, Not Granularity</h2>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">01 / The old moderation system · 2014–2023</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">A System Built for Speed, Not Detailed Explanations</h2>
             </div>
-            <p>From 2014 through 2023, moderation of LOVOO Profile, Feed and Verification photos relied on a high-velocity bucket-sorting model. Agents worked through a light-mode backend queue displaying five images at a time, using keyboard shortcuts to classify and process each item.</p>
-
+            <p>From 2014 to 2023, LOVOO used a simple process to review photos uploaded to user profiles and feeds. Moderators saw five images at a time in a light-coloured review screen. They used keyboard shortcuts to approve or reject an image and then move to the next one.</p>
             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
               <div class="soft-card rounded-xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2"><h3 class="heading-font text-lg font-bold text-stone-950">Profile queue</h3><span class="tag">6 actions</span></div>
@@ -458,35 +458,38 @@
                 </div>
               </div>
             </div>
-
             <div class="rounded-xl bg-stone-950 p-5 text-stone-100 sm:p-6">
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">Legacy keyboard flow</p>
-              <div class="mt-3 grid grid-cols-3 gap-2 text-center sm:grid-cols-5">
-                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">0 / ESC</div><div class="mt-1 text-xs text-stone-300">OK</div></div>
-                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">1–6</div><div class="mt-1 text-xs text-stone-300">Action</div></div>
-                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">Enter</div><div class="mt-1 text-xs text-stone-300">Process</div></div>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">How the old keyboard shortcuts worked</p>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-center sm:grid-cols-3">
+                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">0 / ESC</div><div class="mt-1 text-xs text-stone-300">Approve / OK</div></div>
+                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">1–6</div><div class="mt-1 text-xs text-stone-300">Choose an action</div></div>
+                <div class="rounded-lg border border-white/10 bg-white/5 p-3"><div class="font-mono text-lg font-bold text-amber-300">Enter</div><div class="mt-1 text-xs text-stone-300">Process the image</div></div>
               </div>
             </div>
-            <p>The model was fast and easy to learn, but it compressed materially different violations into broad labels. Nudity, prohibited symbols, shisha and marijuana-related content could all land in the same catch-all <strong>Evil</strong> bucket. That made the decision quick, but it did not explain precisely why an image had been rejected.</p>
+            <p>The process was fast and easy to learn, but it grouped very different problems under the same label. For example, nudity, prohibited symbols, shisha and marijuana-related content could all be placed in the same <strong>Evil</strong> category.</p>
+            <p>This meant moderators could make a quick decision, but the system could not clearly explain to a user exactly why their image had been rejected. The old process worked for its original purpose, but it did not provide the level of detail that newer rules required.</p>
           </section>
 
+          <!-- 02: DSA change -->
           <section class="section-rule space-y-5 pt-8">
             <div>
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">02 / The regulatory inflection point</p>
-              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">The EU Digital Services Act Changed the Standard</h2>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">02 / The EU Digital Services Act</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">Why the Old System Had to Change</h2>
             </div>
-            <p>The EU Digital Services Act (Regulation (EU) 2022/2065) entered into force in November 2022. From <strong>17 February 2024</strong>, the relevant obligations—including Article 17, the Statement of Reasons—became applicable to in-scope online platforms.</p>
+            <p>The European Union introduced the <strong>Digital Services Act (DSA)</strong> to make online platforms more responsible and more open about how they manage user content.</p>
+            <p>The regulation entered into force in November 2022. February 17, 2024, was the deadline for the full set of obligations to apply to platforms within its scope, including Article 17.</p>
             <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6">
               <div class="flex items-start gap-3">
                 <span class="rounded-xl bg-amber-100 p-2.5 text-amber-900"><i data-lucide="scale" class="h-5 w-5"></i></span>
                 <div>
                   <p class="eyebrow text-[10px] font-bold uppercase text-amber-900">Article 17 · Statement of Reasons</p>
-                  <h3 class="heading-font mt-1 text-lg font-bold text-stone-950">Every restriction needs a clear, specific explanation.</h3>
-                  <p class="mt-2 text-sm">When content is removed or restricted, users generally need a statement explaining the decision and the specific policy or legal ground. Internal complaint and appeal mechanisms also need to be available where required.</p>
+                  <h3 class="heading-font mt-1 text-lg font-bold text-stone-950">Users need to know why their content was removed.</h3>
+                  <p class="mt-2 text-sm">When a platform removes or restricts content, users generally need a clear explanation of the decision and the rule behind it. They also need access to the complaint or appeal process that applies to the decision.</p>
                 </div>
               </div>
             </div>
-            <p>That requirement exposed a gap between the old user-facing action labels and the level of detail required by the platform’s compliance workflow. LOVOO’s policy framework therefore expanded into <strong>eight primary violation domains and more than 40 specific rejection reasons</strong>.</p>
+            <p>In simple terms, a general message such as <strong>“Your image was rejected because it violates our guidelines”</strong> was no longer enough for the relevant decisions. The platform needed to record a more exact reason and use it to create a clearer message for the user.</p>
+            <p>After reviewing the updated requirements and moderation rules, the policy structure was expanded into <strong>eight main categories and more than 40 specific rejection reasons</strong>.</p>
             <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div class="dsa-category"><span class="dsa-category-number">01</span><span class="dsa-category-title">Quality</span></div>
               <div class="dsa-category"><span class="dsa-category-number">02</span><span class="dsa-category-title">Copyright / Data</span></div>
@@ -497,46 +500,72 @@
               <div class="dsa-category"><span class="dsa-category-number">07</span><span class="dsa-category-title">Danger</span></div>
               <div class="dsa-category"><span class="dsa-category-number">08</span><span class="dsa-category-title">Hate</span></div>
             </div>
-            <p class="text-sm text-stone-500">The operational challenge was to capture this additional detail without turning the live moderation screen into a wall of 40+ buttons.</p>
+            <p>The change created three main challenges:</p>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+              <div class="soft-card rounded-xl p-4"><h3 class="font-bold text-stone-900">Too many choices</h3><p class="mt-2 text-sm">Showing more than 40 rejection buttons at once would make the screen confusing and slow moderators down.</p></div>
+              <div class="soft-card rounded-xl p-4"><h3 class="font-bold text-stone-900">Different photo rules</h3><p class="mt-2 text-sm">Some reasons applied only to Profile photos, while others applied to both Profile and Feed photos.</p></div>
+              <div class="soft-card rounded-xl p-4"><h3 class="font-bold text-stone-900">Correct user explanations</h3><p class="mt-2 text-sm">Each choice needed to connect to the correct reason code so the system could send the right explanation.</p></div>
+            </div>
           </section>
 
+          <!-- 03: Solution and personal contribution -->
           <section class="section-rule space-y-5 pt-8">
             <div>
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">03 / Co-designing the solution</p>
-              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">A Two-Tier Workflow That Protects Agent Throughput</h2>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">03 / Designing the new workflow with LOVOO</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">Turning the New Rules into a System Agents Could Use</h2>
             </div>
-            <p>The client’s technical team owned the software development and backend infrastructure. The operations leadership partnership focused on the human-in-the-loop workflow: how moderators would navigate the policy structure, how the dashboard should reveal decisions, and how the taxonomy should map to consistent reason codes.</p>
-
-            <div class="rounded-2xl bg-stone-950 p-5 text-white sm:p-6">
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">Progressive disclosure</p>
-              <h3 class="heading-font mt-2 text-xl font-bold">Show the top-level decision first. Reveal detail only when needed.</h3>
-              <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
-                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="image" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Review image</p><p class="mt-1 text-xs text-stone-300">Queue item with live SLA wait time</p></div>
-                <div class="text-center text-xl text-amber-300">→</div>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="grid-3x3" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Choose parent category</p><p class="mt-1 text-xs text-stone-300">Approve or select one of 8 domains</p></div>
-                <div class="text-center text-xl text-amber-300">→</div>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="list-checks" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Select specific reason</p><p class="mt-1 text-xs text-stone-300">Capture a precise reason code</p></div>
+            <p>The most important part of this project was not simply adding more rejection reasons. It was deciding how those reasons should be organised and how moderators would use them during their daily work.</p>
+            <p>I had worked with LOVOO's moderation workflows for nearly a decade. This gave me a strong understanding of how agents reviewed Profile and Feed photos, how they made decisions, which problems appeared often and where the old system caused confusion.</p>
+            <p>I studied the new European DSA requirements together with LOVOO's updated moderation guidelines. I focused on finding the exact reason that should be explained to a user when an image was rejected.</p>
+            <p>Based on this work and my experience with the old process, <strong>I proposed a new structure built around main categories and their related subcategories.</strong> The eight main categories and the rejection reasons under them were suggested from the operations side, using both the updated rules and my practical experience with LOVOO's moderation work.</p>
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6 space-y-3">
+              <h3 class="heading-font text-lg font-bold text-stone-950">The structure had to make sense to three groups</h3>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                <div class="rounded-xl border border-amber-100 bg-white p-4"><div class="font-bold text-amber-900">For users</div><p class="mt-2 text-sm text-stone-700">A rejected image should come with a clear reason, not just a general warning.</p></div>
+                <div class="rounded-xl border border-amber-100 bg-white p-4"><div class="font-bold text-amber-900">For moderators</div><p class="mt-2 text-sm text-stone-700">Related problems should sit under clear groups so agents can find the right reason more easily.</p></div>
+                <div class="rounded-xl border border-amber-100 bg-white p-4"><div class="font-bold text-amber-900">For the technical team</div><p class="mt-2 text-sm text-stone-700">Each rejection reason should have a standard code that the system can use to create the right user message.</p></div>
               </div>
             </div>
-            <p>The redesigned dark-mode queue presents each image with live SLA wait-time tracking, a single <strong>Approved</strong> trigger, and eight numbered parent-category buttons—from Quality (1) through Hate (8). Agents drill down into subcategories only when rejecting an image. This keeps the first decision surface clear while preserving granular downstream data.</p>
+            <p>I then worked closely with LOVOO's technical team to turn the proposed structure into a completely redesigned moderation dashboard. The new dashboard followed the same category-and-subcategory logic: agents would first select a main category and then choose the exact reason from the options under it.</p>
+            <p>LOVOO's technical team handled the software development and backend work. My contribution, together with the operations team, was to help define the categories, the way agents should move through them and how the new dashboard should support the real moderation workflow.</p>
+
+            <div class="rounded-2xl bg-stone-950 p-5 text-white sm:p-6">
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">The new two-level dashboard</p>
+              <h3 class="heading-font mt-2 text-xl font-bold">Choose the main category first. Show its detailed reasons only when needed.</h3>
+              <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="image" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Review the image</p><p class="mt-1 text-xs text-stone-300">See the image and its waiting time</p></div>
+                <div class="text-center text-xl text-amber-300">→</div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="grid-3x3" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Choose a main category</p><p class="mt-1 text-xs text-stone-300">Approve or select one of eight categories</p></div>
+                <div class="text-center text-xl text-amber-300">→</div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center"><i data-lucide="list-checks" class="mx-auto h-6 w-6 text-amber-300"></i><p class="mt-2 font-bold">Choose the exact reason</p><p class="mt-1 text-xs text-stone-300">Select the matching subcategory</p></div>
+              </div>
+            </div>
+
+            <h3 class="heading-font text-lg font-bold text-stone-950">A. A new two-level dashboard design</h3>
+            <p>The redesigned dark-mode screen showed the image waiting for review, a timer showing how long it had been waiting, one <strong>Approved</strong> option and eight numbered category buttons, from <strong>Quality (1)</strong> to <strong>Hate (8)</strong>.</p>
+            <p>When an agent selected a category, the dashboard showed the related rejection reasons. For example, an agent could choose <strong>1 – Quality</strong> and then select <strong>1.1 – Low Quality</strong>.</p>
+            <p>This meant agents did not have to search through all 40+ reasons every time they reviewed an image. They could first identify the general problem and then select the exact reason. We designed it this way to make the new structure easier to understand and remember, while keeping the review screen clean.</p>
 
             <div class="space-y-3">
-              <h3 class="heading-font text-lg font-bold text-stone-950">The 1.1–8.5 numerical shortcut matrix</h3>
-              <p>A long legal guideline document is not practical to navigate during a high-speed queue. The policy rules were translated into a decimal-coded shortcut system, with dedicated operational references for Profile and Feed moderation.</p>
+              <h3 class="heading-font text-lg font-bold text-stone-950">B. Creating the 1.1–8.5 shortcut system</h3>
+              <p>The moderation guidelines contained many pages of detailed rules. It was not practical to expect agents to search through a long document every time they rejected an image.</p>
+              <p>To make the rules easier to use, we gave each rejection reason a number, such as <strong>1.1</strong>, <strong>1.2</strong> or <strong>2.1</strong>, through the category structure ending at <strong>8.5</strong>. We also prepared separate reference guides for Profile and Feed moderation because some reasons applied only to Profile photos.</p>
               <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div class="soft-card rounded-xl p-4 space-y-2">
                   <h4 class="font-bold text-stone-900">1.x · Quality</h4>
-                  <p class="text-sm">Universal image defects were separated from Profile-only checks.</p>
-                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">1.1 Low Quality</span><span class="dsa-code">1.2 Used Filter</span><span class="dsa-code">1.3 Screenshot</span><span class="dsa-code">1.4 Manipulation</span><span class="dsa-code">1.6 Face Not Visible</span><span class="dsa-code">1.7 No Person Visible</span><span class="dsa-code">1.8 Multiple Persons</span><span class="dsa-code">1.9 Text Visible</span></div>
+                  <p class="text-sm">This group covered problems with the image itself.</p>
+                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">1.1 Low Quality</span><span class="dsa-code">1.2 Used Filter</span><span class="dsa-code">1.3 Screenshot</span><span class="dsa-code">1.4 Manipulation</span></div>
+                  <p class="text-xs text-stone-600">Some extra checks applied only to Profile photos:</p>
+                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">1.6 Face Not Visible</span><span class="dsa-code">1.7 No Person Visible</span><span class="dsa-code">1.8 Multiple Persons Visible</span><span class="dsa-code">1.9 Text Visible</span></div>
                 </div>
                 <div class="soft-card rounded-xl p-4 space-y-2">
                   <h4 class="font-bold text-stone-900">2.x · Copyright / Data</h4>
-                  <p class="text-sm">Intellectual-property and privacy issues were distinguished from identity misuse.</p>
-                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">2.1 Copyright</span><span class="dsa-code">2.2 Advertisement</span><span class="dsa-code">2.3 Personal Information</span><span class="dsa-code">2.4 Unsolicited Photo</span><span class="dsa-code">2.5 Someone’s Photo</span><span class="dsa-code">2.6 Celebrity</span><span class="dsa-code">2.7 Fake Details</span></div>
+                  <p class="text-sm">This group covered copyright, privacy, advertisements and identity-related problems.</p>
+                  <div class="flex flex-wrap gap-1.5"><span class="dsa-code">2.1 Copyright</span><span class="dsa-code">2.2 Advertisement</span><span class="dsa-code">2.3 Personal Information</span><span class="dsa-code">2.4 Unsolicited Photo</span><span class="dsa-code">2.5 Someone's Photo</span><span class="dsa-code">2.6 Celebrity</span><span class="dsa-code">2.7 Fake Details</span></div>
                 </div>
                 <div class="soft-card rounded-xl p-4 space-y-2 md:col-span-2">
-                  <h4 class="font-bold text-stone-900">3.x–8.x · Safety and harm domains</h4>
-                  <p class="text-sm">The remaining domains provided structured reason groups for higher-severity and context-sensitive policy decisions.</p>
+                  <h4 class="font-bold text-stone-900">3.x–8.x · Safety and other serious issues</h4>
+                  <p class="text-sm">The remaining categories covered these types of issues:</p>
                   <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">3.x · Minors</div><div class="text-xs text-stone-500">3.1–3.4</div></div>
                     <div class="rounded-lg border border-[#e9e4d9] bg-white p-3"><div class="font-bold text-stone-900">4.x · Sexual Content</div><div class="text-xs text-stone-500">4.1–4.6</div></div>
@@ -547,74 +576,83 @@
                   </div>
                 </div>
               </div>
-              <p class="text-xs text-stone-500">The numeric ranges group the policy reasons into a predictable operational reference. Profile-specific checks are kept distinct from reasons that can apply across Profile and Feed queues.</p>
+              <p class="text-sm text-stone-500">The number made it easier to find a rule quickly and gave the technical team a consistent code to connect with the correct user message.</p>
             </div>
 
             <div class="space-y-3">
-              <h3 class="heading-font text-lg font-bold text-stone-950">Edge-case calibration and modular policy agility</h3>
-              <p>A granular taxonomy only works when its boundaries are clear. Calibration with policy stakeholders focused on situations where a broad label could otherwise create inconsistent decisions.</p>
+              <h3 class="heading-font text-lg font-bold text-stone-950">C. Handling special cases and rule changes</h3>
+              <p>A detailed list of reasons is useful only when everyone understands what each reason means. We worked with LOVOO's policy team to set clear boundaries for cases that could otherwise lead to different decisions by different agents.</p>
               <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Rapid legal adaptation · Germany, April 2024</h4><p class="text-sm">After Germany legalized adult cannabis consumption in April 2024, the modular Drugs taxonomy allowed moderation to be loosened for casual alcohol, cigarettes and cannabis symbols without redesigning the dashboard. The <strong>5.5 Consume shown</strong> reason could be deactivated while restrictions on bongs and abusive consumption remained in place.</p></div>
-                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Precision boundary guardrails</h4><p class="text-sm">The Celebrity reason was reserved for known public figures, with suspicious high-quality fakes routed to Someone’s Photo. Safe fire activities—such as barbecuing, show cooking and professional fire-eating—were explicitly distinguished from self-harm indicators.</p></div>
-                <div class="soft-card rounded-xl p-4 space-y-2 md:col-span-2"><h4 class="font-bold text-stone-900">A structured transgender verification matrix</h4><p class="text-sm">A three-scenario decision tree was established for manual verification so that gender-presentation mismatches could be handled consistently and fairly when the profile and verification photos depicted the same person.</p></div>
+                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Changes to German cannabis laws · April 2024</h4><p class="text-sm">After Germany changed its cannabis laws, the Drugs category could be adjusted without rebuilding the dashboard. The <strong>5.5 – Consume shown</strong> reason could be turned off while restrictions on bongs and abusive consumption remained in place. This also made it easier to adjust rules for casual alcohol, cigarettes and cannabis symbols.</p></div>
+                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Celebrity photos vs. someone else's photo</h4><p class="text-sm">We made clear that <strong>2.6 – Celebrity</strong> was only for known public figures. A suspicious picture of an ordinary person belonged under <strong>2.5 – Someone's Photo</strong>, rather than being marked as a celebrity case.</p></div>
+                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Safe activities involving fire</h4><p class="text-sm">Not every photo showing fire should be rejected. We clarified that activities such as barbecuing, show cooking and professional fire-eating should not be wrongly marked under <strong>7.1 – Self Harm</strong>.</p></div>
+                <div class="soft-card rounded-xl p-4 space-y-2"><h4 class="font-bold text-stone-900">Transgender verification cases</h4><p class="text-sm">We created a three-scenario decision guide for manual verification. It helped agents handle cases fairly and consistently when a person's gender presentation differed between profile information and verification photos, even when both photos showed the same person.</p></div>
               </div>
             </div>
           </section>
 
+          <!-- 04: Comparison -->
           <section class="section-rule space-y-5 pt-8">
             <div>
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">04 / System evolution</p>
-              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">2014–2023 Legacy vs. 2024+ DSA Architecture</h2>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">04 / What changed</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">The Old System vs. the New System</h2>
             </div>
             <div class="overflow-x-auto rounded-2xl border border-[#e8e2d5]">
               <table class="dsa-table w-full min-w-[680px] border-collapse text-xs sm:text-sm">
-                <thead><tr><th class="w-[22%]">Dimension</th><th>Legacy workflow · 2014–2023</th><th>DSA architecture · 2024+</th></tr></thead>
+                <thead><tr><th class="w-[22%]">Area</th><th>Old system · 2014–2023</th><th>New system · 2024 onwards</th></tr></thead>
                 <tbody>
-                  <tr><th>Moderation model</th><td>Flat, action-based bucket sorting</td><td>Two-tier, compliance-driven taxonomy</td></tr>
-                  <tr><th>Granularity</th><td>6 Profile actions / 4 Feed actions</td><td>8 parent categories and 40+ specific reasons</td></tr>
-                  <tr><th>User feedback</th><td>Generic removal or warning</td><td>Specific Article 17 statement of reasons for each relevant restriction</td></tr>
-                  <tr><th>Keyboard flow</th><td>Single-key actions and process shortcut</td><td>Hierarchical numerical mapping from 1.1 through 8.5</td></tr>
-                  <tr><th>Dashboard design</th><td>Light-mode batch grid with flat buttons</td><td>Dark-mode queue with SLA timers and eight parent triggers</td></tr>
-                  <tr><th>Policy agility</th><td>Rigid; policy changes could require broad retraining</td><td>Modular; individual subcategories can be adjusted without rebuilding the interface</td></tr>
+                  <tr><th>Main approach</th><td>A small set of general action buttons</td><td>Main categories with related subcategories</td></tr>
+                  <tr><th>Number of options</th><td>6 Profile actions and 4 Feed actions</td><td>8 main categories and 40+ specific reasons</td></tr>
+                  <tr><th>User explanation</th><td>General rejection or warning</td><td>A more specific reason for the decision</td></tr>
+                  <tr><th>Keyboard process</th><td>Single-key actions and one process shortcut</td><td>Numbered category and reason codes, from 1.1 to 8.5</td></tr>
+                  <tr><th>Dashboard</th><td>Light-coloured review screen with flat buttons</td><td>Redesigned dark-mode screen with a waiting-time timer and eight main categories</td></tr>
+                  <tr><th>Changing rules</th><td>Changes could require wider updates and retraining</td><td>Individual reasons could be adjusted without redesigning the whole screen</td></tr>
                 </tbody>
               </table>
             </div>
+            <p>The biggest change was that the policy, the moderator's decision and the user's explanation were now connected through one organised process.</p>
           </section>
 
+          <!-- 05: Rollout and training -->
           <section class="section-rule space-y-5 pt-8">
             <div>
-              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">05 / Rollout and enablement</p>
-              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">Training a 24×7 Moderation Operation to Work in a New Model</h2>
+              <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">05 / Training and rollout</p>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">Helping the Team Learn the New System</h2>
             </div>
-            <p>Replacing a decade of muscle memory required more than publishing an updated guideline. The transition was supported with hands-on training playbooks that paired visual examples with exact shortcut codes, calibration sessions on high-ambiguity categories, and daily reviews of edge cases during rollout.</p>
+            <p>Changing a system that people had used for almost ten years was not easy. Moderators had built habits around the old screen, so introducing the new system required more than showing them where the new buttons were.</p>
+            <p>We had to help the team understand the new categories, learn the reason codes and apply the updated rules in the same way.</p>
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="soft-card rounded-xl p-4"><i data-lucide="book-open-check" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Visual playbooks</h3><p class="mt-1 text-xs text-stone-600">Examples mapped to the relevant category and decimal reason code.</p></div>
-              <div class="soft-card rounded-xl p-4"><i data-lucide="users" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Calibration sessions</h3><p class="mt-1 text-xs text-stone-600">Shared interpretation of close boundaries such as nudity, lewdness and pornography.</p></div>
-              <div class="soft-card rounded-xl p-4"><i data-lucide="clipboard-check" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Daily edge-case audits</h3><p class="mt-1 text-xs text-stone-600">Review and correction during the operational transition.</p></div>
+              <div class="soft-card rounded-xl p-4"><i data-lucide="book-open-check" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Practical training guides</h3><p class="mt-1 text-sm text-stone-600">We prepared examples with images, category names and shortcut codes to help agents learn the new structure.</p></div>
+              <div class="soft-card rounded-xl p-4"><i data-lucide="users" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Training on difficult cases</h3><p class="mt-1 text-sm text-stone-600">We held review sessions on categories that could be confused, such as Nudity, Lewdness and Pornography.</p></div>
+              <div class="soft-card rounded-xl p-4"><i data-lucide="clipboard-check" class="h-5 w-5 text-amber-800"></i><h3 class="mt-2 font-bold text-stone-900">Daily case reviews</h3><p class="mt-1 text-sm text-stone-600">During the changeover, we reviewed unusual cases, corrected mistakes and clarified rules.</p></div>
             </div>
-            <p>Aligning workflow design with the technical implementation gave engineering standardized reason codes for downstream notifications while helping the moderation floor retain a fast, consistent review process.</p>
+            <p>By connecting the operational workflow with the technical work, the new system gave the technical team standard reason codes for user notifications and helped moderators keep their review process organised and efficient.</p>
           </section>
 
+          <!-- 06: Epilogue -->
           <section class="section-rule space-y-5 pt-8">
             <div>
               <p class="eyebrow text-[10px] font-bold uppercase text-amber-800">06 / Epilogue · December 2026</p>
-              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">The Platform’s Chapter Closed. The Architecture Lessons Remain.</h2>
+              <h2 class="heading-font mt-1 text-2xl font-bold text-stone-950 sm:text-3xl">The Platform Has Closed. The Lessons Remain.</h2>
             </div>
-            <p>On <strong>18 December 2026</strong>, ParshipMeet Group permanently shut down LOVOO alongside MeetMe, Skout and Tagged, closing the chapter on a platform that had operated since 2011. The product has been retired, but the operational architecture developed for its 2024 EU DSA transformation remains a useful blueprint for modernizing long-lived systems without disrupting live operations.</p>
-            <p>Whether the system is a decade-old moderation queue, an ERP workflow or an e-commerce backend, new legal requirements, scale and user expectations can expose the same weakness: internal tools are often optimized for yesterday’s constraints.</p>
+            <p>On <strong>December 18, 2026</strong>, ParshipMeet Group permanently shut down LOVOO along with MeetMe, Skout and Tagged. This marked the end of a platform that had been operating since 2011.</p>
+            <p>Although the platform has now closed, the work on its moderation system remains an important professional experience for me. It showed how an old internal process can be changed to meet new requirements without making daily work harder for the people who use it.</p>
+            <p>Many businesses depend on internal systems that have been running for years. These systems may work well for the conditions they were first built for, but new laws, business growth and changing user expectations can make the old approach unsuitable.</p>
+            <p>The answer is not always to build everything again. Sometimes the better approach is to understand the existing process and improve it so it can handle new needs.</p>
             <div class="space-y-3">
-              <h3 class="heading-font text-lg font-bold text-stone-950">Four principles that transfer beyond moderation</h3>
-              <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><h4 class="font-bold text-stone-950">01. Decouple policy from UI logic</h4><p class="mt-1 text-sm">Keep changing business and legal rules out of hardcoded flat buttons. Group detailed reasons under modular parent domains so individual rules can change without rebuilding the dashboard.</p></div>
-              <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4"><h4 class="font-bold text-stone-950">02. Use progressive disclosure to protect throughput</h4><p class="mt-1 text-sm">Expose top-level actions first and reveal subcategories only when required. Compliance detail does not have to create unnecessary decision fatigue.</p></div>
-              <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4"><h4 class="font-bold text-stone-950">03. Translate complex rules into execution shortcuts</h4><p class="mt-1 text-sm">Turn long policy documents into a clear, memorable operational reference. The decimal taxonomy made policy requirements usable in a live queue.</p></div>
-              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4"><h4 class="font-bold text-stone-950">04. Co-design between operations and engineering</h4><p class="mt-1 text-sm">Technical teams build and maintain the infrastructure; frontline operations understand where real workflows stall. Early collaboration helps the production system work under actual operating conditions.</p></div>
+              <h3 class="heading-font text-lg font-bold text-stone-950">Four lessons that apply beyond moderation</h3>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><h4 class="font-bold text-stone-950">01. Keep rules separate from the dashboard</h4><p class="mt-1 text-sm">Business and legal rules can change. Keep them separate from fixed screen buttons so individual rules can be updated without redesigning the whole dashboard. The changes to the Drugs category in April 2024 showed why this matters.</p></div>
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4"><h4 class="font-bold text-stone-950">02. Make complex systems easy to use</h4><p class="mt-1 text-sm">More options do not always make a system better. Showing eight main categories first and their detailed reasons only when needed kept the screen organised without losing important information.</p></div>
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4"><h4 class="font-bold text-stone-950">03. Turn long guidelines into simple steps</h4><p class="mt-1 text-sm">Long policy documents are useful for reference, but they are not always practical during daily work. The numbered system made detailed rules easier for moderators to find and use.</p></div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4"><h4 class="font-bold text-stone-950">04. Bring operations and engineering together</h4><p class="mt-1 text-sm">Technical teams know how to build the software. Operations teams understand how people use it and where problems happen. Bringing both views together helps create a system that works in real daily conditions.</p></div>
             </div>
           </section>
 
           <section class="rounded-2xl bg-stone-950 p-6 text-center text-white sm:p-8">
-            <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">The takeaway</p>
-            <h2 class="heading-font mt-2 text-2xl font-bold sm:text-3xl">Modernize the system without losing the people who make it work.</h2>
-            <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-stone-300">The strongest operational architecture connects policy, interface design, agent judgment and backend data into one dependable workflow. Platforms come and go; the discipline of building adaptable, human-in-the-loop systems carries forward.</p>
+            <p class="eyebrow text-[10px] font-bold uppercase text-amber-300">Final thoughts</p>
+            <h2 class="heading-font mt-2 text-2xl font-bold sm:text-3xl">A good system is one people can understand, use and improve.</h2>
+            <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-stone-300">This project was more than an update to a moderation dashboard. It meant understanding the old process, studying new rules, creating a clear category structure, working with the technical team, training moderators and making sure the whole process worked together.</p>
+            <p class="mt-5 font-bold text-amber-300">Understand the workflow. Make the rules clear. Build a system that can change.</p>
           </section>
         </div>
       </section>
