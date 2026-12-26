@@ -398,7 +398,7 @@
        INLINE LIVE VOICE DEMO SHELL (100% ZOOM & FULL MOBILE FIT)
        ========================================================== */
     .voice-demo-section {
-      margin: 24px auto 52px;
+      margin: 24px auto 46px;
       width: 100%;
       max-width: 1080px;
     }
@@ -414,7 +414,6 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 42px rgba(56, 189, 248, 0.16);
     }
 
-    /* Compact Window Top Bar */
     .vc-topbar {
       display: flex;
       align-items: center;
@@ -468,7 +467,6 @@
       50% { opacity: 0.45; transform: scale(0.8); }
     }
 
-    /* Dynamic Viewport Height */
     .vc-inline-frame-wrap {
       position: relative;
       width: 100%;
@@ -540,6 +538,8 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       z-index: 2;
+      padding: 20px;
+      text-align: center;
       transition: opacity 0.3s ease;
     }
 
@@ -557,8 +557,79 @@
       animation: spinLoader 0.85s linear infinite;
     }
 
+    .vc-retry-btn {
+      margin-top: 4px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vc-retry-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: var(--neon-cyan);
+    }
+
     @keyframes spinLoader {
       to { transform: rotate(360deg); }
+    }
+
+    /* Share Feedback Bar Directly Below Live Demo */
+    .demo-feedback-bar {
+      margin-top: 14px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(22, 17, 46, 0.78) 0%, rgba(12, 10, 28, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .demo-feedback-copy {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-feedback-copy strong {
+      color: #fff;
+    }
+
+    .demo-feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .demo-feedback-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--neon-cyan);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
     }
 
     /* Metrics Strip */
@@ -566,7 +637,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin: 40px auto 48px;
+      margin: 34px auto 48px;
       max-width: 900px;
     }
 
@@ -610,6 +681,34 @@
     .media-showcase-section {
       max-width: 960px;
       margin: 0 auto 62px;
+    }
+
+    .media-caption-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .media-caption-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--neon-cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .media-caption-pill.magenta {
+      background: rgba(232, 121, 249, 0.12);
+      border-color: rgba(232, 121, 249, 0.35);
+      color: var(--neon-magenta);
     }
 
     .media-frame {
@@ -1427,6 +1526,44 @@
       line-height: 1.45;
     }
 
+    /* Slider Wrapper + Desktop Arrow Buttons */
+    .slider-shell {
+      position: relative;
+      width: 100%;
+    }
+
+    .slider-nav-btn {
+      position: absolute;
+      top: calc(50% - 10px);
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(14, 10, 30, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+
+    .slider-nav-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+
+    .slider-nav-btn.prev { left: -12px; }
+    .slider-nav-btn.next { right: -12px; }
+
     /* Horizontal Scroll-Snap Sliders (Step 4 + Voice Studio) */
     .supabase-grid,
     .studio-grid {
@@ -1437,6 +1574,7 @@
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       padding: 6px 4px 16px;
       width: 100%;
@@ -2121,6 +2259,10 @@
         padding-top: 6px;
         padding-bottom: 6px;
       }
+
+      .slider-nav-btn {
+        display: none;
+      }
     }
 
     @media (max-width: 640px) {
@@ -2153,7 +2295,7 @@
       .voice-demo-section {
         width: 100%;
         max-width: 100%;
-        margin: 18px 0 38px 0;
+        margin: 18px 0 36px 0;
       }
 
       .voice-chat-shell {
@@ -2175,6 +2317,18 @@
         height: calc(100dvh - 88px);
         min-height: 520px;
         max-height: 760px;
+      }
+
+      .demo-feedback-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px;
+      }
+
+      .demo-feedback-btn {
+        width: 100%;
+        justify-content: center;
       }
 
       .metrics-row {
@@ -2447,7 +2601,10 @@
         <div class="vc-inline-frame-wrap">
           <div id="demoLoading" class="vc-loading-state">
             <div class="vc-spinner"></div>
-            <span>Initializing Project EchoMate Voice Arena...</span>
+            <span id="demoLoadingText">Initializing Project EchoMate Voice Arena...</span>
+            <button id="demoRetryBtn" type="button" class="vc-retry-btn" style="display: none;">
+              ↻ Retry Loading Demo
+            </button>
           </div>
           <iframe
             id="demoFrame"
@@ -2457,6 +2614,17 @@
           ></iframe>
         </div>
 
+      </div>
+
+      <!-- Share Feedback CTA Bar -->
+      <div class="demo-feedback-bar">
+        <div class="demo-feedback-copy">
+          <span>💬</span>
+          <span>Tried the live sandbox? <strong>Share feedback, bugs, or scenario ideas</strong> directly with the team.</span>
+        </div>
+        <a href="mailto:echomatelabs@gmail.com?subject=Project%20EchoMate%20Demo%20Feedback" class="demo-feedback-btn">
+          ✉️ Share Feedback • echomatelabs@gmail.com ↗
+        </a>
       </div>
     </section>
 
@@ -2475,21 +2643,24 @@
         <div class="metric-lbl">Zero Judgment Flow</div>
       </div>
       <div class="metric-pill">
-        <div class="metric-val">&lt;800ms</div>
-        <div class="metric-lbl">Voice Turnaround</div>
+        <div class="metric-val">~800ms</div>
+        <div class="metric-lbl">Avg. Voice Turnaround</div>
       </div>
     </div>
 
     <!-- Lightweight Animated System Overview Video -->
     <section class="media-showcase-section" aria-label="Project EchoMate System Overview">
+      <div class="media-caption-bar">
+        <span class="media-caption-pill">▶ System Walkthrough • Voice Arena in Action</span>
+      </div>
       <div class="media-frame">
         <video
           id="echomateDemoVideo"
-          autoplay
+          class="lazy-viewport-video"
           loop
           muted
           playsinline
-          preload="metadata"
+          preload="none"
         >
           <source src="https://sandeepsingh-tech.github.io/echomate.mp4" type="video/mp4">
         </video>
@@ -2731,14 +2902,14 @@
           </div>
         </div>
 
-        <!-- Drop Connector: 3 ⬇ 4 (Directly under Step 3 on Desktop) -->
+        <!-- Drop Connector: 3 ⬇ 4 -->
         <div class="flow-drop-row">
           <div class="drop-slot-right">
             <span class="flow-arrow-v arr-3">⬇</span>
           </div>
         </div>
 
-        <!-- Row 2: 6 ⬅ 5 ⬅ 4 (Right to Left Snake on Desktop, 4 -> 5 -> 6 on Mobile) -->
+        <!-- Row 2: 6 ⬅ 5 ⬅ 4 -->
         <div class="flow-row flow-row-3 snake-row-2">
           <div class="flow-node step-4">
             <div class="flow-node-title">4. Query Vector &amp; State Store</div>
@@ -2777,19 +2948,19 @@
           </div>
         </div>
 
-        <!-- Drop Connector: 6 ⬇ 7 (Directly under Step 6 on Desktop) -->
+        <!-- Drop Connector: 6 ⬇ 7 -->
         <div class="flow-drop-row">
           <div class="drop-slot-left">
             <span class="flow-arrow-v arr-6">⬇</span>
           </div>
         </div>
 
-        <!-- Row 3: 7 ➔ 8 (Left to Right) -->
+        <!-- Row 3: 7 ➔ 8 -->
         <div class="flow-row flow-row-2">
           <div class="flow-node magenta step-7">
             <div class="flow-node-title">7. Return Streamed Audio / Text</div>
             <div class="flow-node-icon">💬🔊</div>
-            <p>Streamed audio &amp; text delivered back to the client with &lt;800ms turnaround.</p>
+            <p>Streamed audio &amp; text delivered back to the client with ~800ms avg. turnaround.</p>
           </div>
 
           <div class="flow-arrow-h dir-right arr-7">➔</div>
@@ -2900,23 +3071,27 @@
           <h4>📈 Executive Polish &amp; Persistent Learner Memory</h4>
           <p>After every conversation, EchoMate distills your session in the background—turning raw spoken moments into clear takeaways without slowing down your chat:</p>
 
-          <div class="supabase-grid">
-            <div class="sub-box">
-              <h5>🎯 Evolving Learner Profile</h5>
-              <p>Remembers your career goals, favorite discussion topics, and target fluency milestones across weeks.</p>
+          <div class="slider-shell">
+            <button type="button" class="slider-nav-btn prev" aria-label="Scroll left" data-slider-target="memorySlider" data-slider-dir="-1">‹</button>
+            <div id="memorySlider" class="supabase-grid">
+              <div class="sub-box">
+                <h5>🎯 Evolving Learner Profile</h5>
+                <p>Remembers your career goals, favorite discussion topics, and target fluency milestones across weeks.</p>
+              </div>
+              <div class="sub-box">
+                <h5>🔁 Crutch-Word &amp; Habit Tracker</h5>
+                <p>Identifies recurring tense slips, filler words, or awkward phrasing so future sessions gently reinforce better habits.</p>
+              </div>
+              <div class="sub-box">
+                <h5>✨ Sentence Upgrade Cards</h5>
+                <p>Shows side-by-side comparisons of your exact spoken sentences alongside confident, executive-ready alternatives.</p>
+              </div>
+              <div class="sub-box">
+                <h5>🔒 Private Judgment-Free Space</h5>
+                <p>Your voice transcripts and diagnostic insights stay private to your account—practice freely without social pressure.</p>
+              </div>
             </div>
-            <div class="sub-box">
-              <h5>🔁 Crutch-Word &amp; Habit Tracker</h5>
-              <p>Identifies recurring tense slips, filler words, or awkward phrasing so future sessions gently reinforce better habits.</p>
-            </div>
-            <div class="sub-box">
-              <h5>✨ Sentence Upgrade Cards</h5>
-              <p>Shows side-by-side comparisons of your exact spoken sentences alongside confident, executive-ready alternatives.</p>
-            </div>
-            <div class="sub-box">
-              <h5>🔒 Private Judgment-Free Space</h5>
-              <p>Your voice transcripts and diagnostic insights stay private to your account—practice freely without social pressure.</p>
-            </div>
+            <button type="button" class="slider-nav-btn next" aria-label="Scroll right" data-slider-target="memorySlider" data-slider-dir="1">›</button>
           </div>
         </div>
 
@@ -2925,14 +3100,17 @@
 
     <!-- Lightweight Animated Chat Scenarios Video (Positioned Above Voice Studio) -->
     <section class="media-showcase-section" style="margin-bottom: 32px;" aria-label="Project EchoMate Chat Scenarios Overview">
+      <div class="media-caption-bar">
+        <span class="media-caption-pill magenta">▶ Scenario Switching in Action • Custom Modes</span>
+      </div>
       <div class="media-frame" style="border-color: rgba(232, 121, 249, 0.38); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 32px rgba(232, 121, 249, 0.16);">
         <video
           id="echomateChatScenarioVideo"
-          autoplay
+          class="lazy-viewport-video"
           loop
           muted
           playsinline
-          preload="metadata"
+          preload="none"
         >
           <source src="https://sandeepsingh-tech.github.io/Chatsenario.mp4" type="video/mp4">
         </video>
@@ -2972,92 +3150,100 @@
 
       <!-- Pillar 1: Entertainment & Drama Tracks -->
       <div id="tab-entertainment" class="studio-tab-panel active" role="tabpanel">
-        <div class="studio-grid">
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">🕵️</div>
-              <h4>Detective Murder Mystery</h4>
+        <div class="slider-shell">
+          <button type="button" class="slider-nav-btn prev" aria-label="Scroll left" data-slider-target="entertainmentSlider" data-slider-dir="-1">‹</button>
+          <div id="entertainmentSlider" class="studio-grid">
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">🕵️</div>
+                <h4>Detective Murder Mystery</h4>
+              </div>
+              <p>Step into the shoes of the lead investigator. Interrogate suspects who push back, notice inconsistencies in their alibis, and deliver your grand final deduction.</p>
+              <div class="studio-card-meta">• Deductive phrasing &amp; suspense</div>
             </div>
-            <p>Step into the shoes of the lead investigator. Interrogate suspects who push back, notice inconsistencies in their alibis, and deliver your grand final deduction.</p>
-            <div class="studio-card-meta">• Deductive phrasing &amp; suspense</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">🔥</div>
-              <h4>The Unpopular Opinion &amp; Roasting Show</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">🔥</div>
+                <h4>The Unpopular Opinion &amp; Roasting Show</h4>
+              </div>
+              <p>Defend your boldest hot takes—from movies to everyday pet peeves—against an argumentative, witty AI co-host who demands fast verbal rebuttals.</p>
+              <div class="studio-card-meta">• Spontaneous counterarguments &amp; wit</div>
             </div>
-            <p>Defend your boldest hot takes—from movies to everyday pet peeves—against an argumentative, witty AI co-host who demands fast verbal rebuttals.</p>
-            <div class="studio-card-meta">• Spontaneous counterarguments &amp; wit</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">⏳</div>
-              <h4>"What If" Alternate History</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">⏳</div>
+                <h4>"What If" Alternate History</h4>
+              </div>
+              <p>Alter a major turning point in history or pop culture. Talk through how society and technology shift in a collaborative world-building sandbox.</p>
+              <div class="studio-card-meta">• Conditional reasoning &amp; storytelling</div>
             </div>
-            <p>Alter a major turning point in history or pop culture. Talk through how society and technology shift in a collaborative world-building sandbox.</p>
-            <div class="studio-card-meta">• Conditional reasoning &amp; storytelling</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">🕯️</div>
-              <h4>Campfire Ghost Stories</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">🕯️</div>
+                <h4>Campfire Ghost Stories</h4>
+              </div>
+              <p>Co-create spine-chilling urban legends. Master descriptive atmosphere, sudden twists, and dramatic pauses under the guidance of a dark narrative host.</p>
+              <div class="studio-card-meta">• Sensory adjectives &amp; dramatic pacing</div>
             </div>
-            <p>Co-create spine-chilling urban legends. Master descriptive atmosphere, sudden twists, and dramatic pauses under the guidance of a dark narrative host.</p>
-            <div class="studio-card-meta">• Sensory adjectives &amp; dramatic pacing</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">🦈</div>
-              <h4>The Ridiculous Shark Tank Pitch</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">🦈</div>
+                <h4>The Ridiculous Shark Tank Pitch</h4>
+              </div>
+              <p>Pitch absurd inventions with straight-faced corporate seriousness. Defend unit economics and handle tough investor grilling with executive flair.</p>
+              <div class="studio-card-meta">• Persuasive rhetoric &amp; business confidence</div>
             </div>
-            <p>Pitch absurd inventions with straight-faced corporate seriousness. Defend unit economics and handle tough investor grilling with executive flair.</p>
-            <div class="studio-card-meta">• Persuasive rhetoric &amp; business confidence</div>
           </div>
+          <button type="button" class="slider-nav-btn next" aria-label="Scroll right" data-slider-target="entertainmentSlider" data-slider-dir="1">›</button>
         </div>
       </div>
 
       <!-- Pillar 2: Productive Creator Tracks -->
       <div id="tab-creator" class="studio-tab-panel" role="tabpanel">
-        <div class="studio-grid">
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">✍️</div>
-              <h4>Story Maker &amp; Narrative Refiner</h4>
+        <div class="slider-shell">
+          <button type="button" class="slider-nav-btn prev" aria-label="Scroll left" data-slider-target="creatorSlider" data-slider-dir="-1">‹</button>
+          <div id="creatorSlider" class="studio-grid">
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">✍️</div>
+                <h4>Story Maker &amp; Narrative Refiner</h4>
+              </div>
+              <p>Speak your raw book, script, or episode concepts aloud. EchoMate organizes your spoken thoughts into structured plot beats and scene outlines without interrupting your flow.</p>
+              <div class="studio-card-meta">• Narrative architecture &amp; character arcs</div>
             </div>
-            <p>Speak your raw book, script, or episode concepts aloud. EchoMate organizes your spoken thoughts into structured plot beats and scene outlines without interrupting your flow.</p>
-            <div class="studio-card-meta">• Narrative architecture &amp; character arcs</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">💼</div>
-              <h4>"Industry Insider" Explainer</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">💼</div>
+                <h4>"Industry Insider" Explainer</h4>
+              </div>
+              <p>Turn your professional field expertise into an engaging 3-minute audio explainer. Practice framing complex technical topics with clear real-world analogies.</p>
+              <div class="studio-card-meta">• Executive communication &amp; clarity</div>
             </div>
-            <p>Turn your professional field expertise into an engaging 3-minute audio explainer. Practice framing complex technical topics with clear real-world analogies.</p>
-            <div class="studio-card-meta">• Executive communication &amp; clarity</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">🎬</div>
-              <h4>Critical Review &amp; Deep-Dive Essay</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">🎬</div>
+                <h4>Critical Review &amp; Deep-Dive Essay</h4>
+              </div>
+              <p>Analyze a recent film, book, product design, or tech tool. Move beyond simple descriptors like "good" into nuanced, intellectual cultural critique.</p>
+              <div class="studio-card-meta">• Evaluative vocabulary &amp; thesis flow</div>
             </div>
-            <p>Analyze a recent film, book, product design, or tech tool. Move beyond simple descriptors like "good" into nuanced, intellectual cultural critique.</p>
-            <div class="studio-card-meta">• Evaluative vocabulary &amp; thesis flow</div>
-          </div>
 
-          <div class="studio-card">
-            <div class="studio-card-header">
-              <div class="studio-card-icon">🗺️</div>
-              <h4>"Local Insider" Cultural &amp; Travel Guide</h4>
+            <div class="studio-card">
+              <div class="studio-card-header">
+                <div class="studio-card-icon">🗺️</div>
+                <h4>"Local Insider" Cultural &amp; Travel Guide</h4>
+              </div>
+              <p>Narrate insider travel recommendations and culinary traditions from your home region, crafting a voiceover script suitable for global audiences.</p>
+              <div class="studio-card-meta">• Evocative descriptions &amp; cultural voice</div>
             </div>
-            <p>Narrate insider travel recommendations and culinary traditions from your home region, crafting a voiceover script suitable for global audiences.</p>
-            <div class="studio-card-meta">• Evocative descriptions &amp; cultural voice</div>
           </div>
+          <button type="button" class="slider-nav-btn next" aria-label="Scroll right" data-slider-target="creatorSlider" data-slider-dir="1">›</button>
         </div>
       </div>
 
@@ -3179,12 +3365,14 @@
     </div>
   </footer>
 
-  <!-- Controller Script: Inline Demo Loader, Studio Tabs, Fixed Header, Back-to-Top & Active Section Navigation -->
+  <!-- Controller Script: Inline Demo Loader + Retry, Sliders, Studio Tabs, Lazy Video, Fixed Header & Scroll Spy -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Load Live Voice Demo Directly Inline
+      // 1. Load Live Voice Demo Directly Inline (with 8s timeout + retry)
       const demoFrame = document.getElementById('demoFrame');
       const demoLoading = document.getElementById('demoLoading');
+      const demoLoadingText = document.getElementById('demoLoadingText');
+      const demoRetryBtn = document.getElementById('demoRetryBtn');
       const vcExitFsBtn = document.getElementById('vcExitFsBtn');
 
       function setDemoFullscreen(enable) {
@@ -3212,9 +3400,24 @@
         }
       });
 
-      (async () => {
+      let demoLoadTimer = null;
+
+      async function loadVoiceDemo() {
+        if (demoLoading) demoLoading.classList.remove('hidden');
+        if (demoLoadingText) demoLoadingText.textContent = 'Initializing Project EchoMate Voice Arena...';
+        if (demoRetryBtn) demoRetryBtn.style.display = 'none';
+
+        clearTimeout(demoLoadTimer);
+        demoLoadTimer = window.setTimeout(() => {
+          if (demoLoading && !demoLoading.classList.contains('hidden')) {
+            if (demoLoadingText) demoLoadingText.textContent = 'Taking longer than usual to connect...';
+            if (demoRetryBtn) demoRetryBtn.style.display = 'inline-flex';
+          }
+        }, 8000);
+
         try {
           const res = await fetch('https://llsiiwroonvepwsplbrz.supabase.co/functions/v1/web-demo-ui');
+          if (!res.ok) throw new Error('Bad response');
           const html = await res.text();
 
           const inlinePatch = `<style>
@@ -3309,16 +3512,34 @@
             history.replaceState(null, '', window.location.pathname);
           }
           demoFrame.addEventListener('load', () => {
+            clearTimeout(demoLoadTimer);
             if (demoLoading) demoLoading.classList.add('hidden');
           }, { once: true });
         } catch (err) {
-          if (demoLoading) {
-            demoLoading.innerHTML = '<span>Unable to load voice demo right now. Please refresh the page.</span>';
-          }
+          clearTimeout(demoLoadTimer);
+          if (demoLoadingText) demoLoadingText.textContent = 'Unable to load voice demo right now.';
+          if (demoRetryBtn) demoRetryBtn.style.display = 'inline-flex';
         }
-      })();
+      }
 
-      // 2. Voice Studio Tabs
+      if (demoRetryBtn) {
+        demoRetryBtn.addEventListener('click', loadVoiceDemo);
+      }
+      loadVoiceDemo();
+
+      // 2. Desktop Slider Arrow Controls
+      document.querySelectorAll('.slider-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-slider-target');
+          const dir = Number(btn.getAttribute('data-slider-dir') || 1);
+          const scroller = document.getElementById(targetId);
+          if (!scroller) return;
+          const step = Math.max(scroller.clientWidth * 0.72, 280);
+          scroller.scrollBy({ left: dir * step, behavior: 'smooth' });
+        });
+      });
+
+      // 3. Voice Studio Tabs (with auto-scroll reset)
       const studioTabBtns = document.querySelectorAll('.studio-tab-btn');
       const studioPanels = document.querySelectorAll('.studio-tab-panel');
       studioTabBtns.forEach((btn) => {
@@ -3330,12 +3551,36 @@
             b.setAttribute('aria-selected', String(isActive));
           });
           studioPanels.forEach((panel) => {
-            panel.classList.toggle('active', panel.id === `tab-${target}`);
+            const isTarget = panel.id === `tab-${target}`;
+            panel.classList.toggle('active', isTarget);
+            if (isTarget) {
+              const grid = panel.querySelector('.studio-grid');
+              if (grid) grid.scrollLeft = 0;
+            }
           });
         });
       });
 
-      // 3. Fixed Header, Scroll Spy & Back-to-Top
+      // 4. Lazy Viewport-Aware Video Playback (saves bandwidth & battery)
+      const lazyVideos = document.querySelectorAll('.lazy-viewport-video');
+      if ('IntersectionObserver' in window && lazyVideos.length) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+
+        lazyVideos.forEach((v) => videoObserver.observe(v));
+      } else {
+        lazyVideos.forEach((v) => v.play().catch(() => {}));
+      }
+
+      // 5. Fixed Header, Scroll Spy & Back-to-Top
       const header = document.querySelector('header');
       const headerSpacer = document.querySelector('.header-spacer');
       const backToTopBtn = document.getElementById('backToTop');
